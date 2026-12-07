@@ -1792,20 +1792,20 @@ export default function Home() {
                     Tot 2 november dagelijks open vanaf 11.00 uur.
                   </p>
                 )}
-                <p className="dz-hours-label">Keuken · vanaf 2 november 2026</p>
+                <p className="dz-hours-label">Paviljoen · reguliere openingstijden</p>
                 <dl>
                   <div>
                     <dt>Zondag t/m donderdag</dt>
-                    <dd>10.00–19.00</dd>
+                    <dd>11.00–18.00</dd>
                   </div>
                   <div>
                     <dt>Vrijdag & zaterdag</dt>
-                    <dd>10.00–19.30</dd>
+                    <dd>11.00–19.30</dd>
                   </div>
                 </dl>
                 <p className="dz-small-note">
-                  Dit zijn de keukentijden. Vragen over je bezoek? Bel ons
-                  gerust.
+                  Tijdens feestdagen kunnen de openingstijden afwijken.
+                  Vragen over je bezoek? Bel ons gerust.
                 </p>
                 {holidaysVisible && (
                   <details className="dz-holiday-hours">
