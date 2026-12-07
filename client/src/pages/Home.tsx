@@ -389,6 +389,7 @@ function HeroSlideshow({ onOpenWebcam }: { onOpenWebcam: () => void }) {
       <div className="dz-shell dz-hero-content">
         <p className="dz-eyebrow dz-eyebrow-light">Paal 20 · De Koog · Texel</p>
         <h1 id="dz-hero-title">
+          <span className="dz-seo-heading">Strandpaviljoen Dikke Zeehond in De Koog op Texel</span>
           <span className="dz-hero-title-line">Uitwaaien.</span>
           <br />
           <span className="dz-hero-title-line">
@@ -2391,6 +2392,7 @@ const STYLES = `
 /* De drie woorden in de openingskop schuiven rustig na elkaar van rechts in.
    Alleen bij het openen; fotowissels en terugscrollen starten dit niet opnieuw.
    Geen verborgen basisstijl: zonder animatie blijven alle woorden leesbaar. */
+.dz-home .dz-seo-heading{display:block;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;letter-spacing:.03em;margin-bottom:16px;max-width:100%;text-wrap:balance}
 .dz-home #dz-hero-title{--dz-hero-title-distance:120px;--dz-hero-title-duration:1800ms}
 .dz-home .dz-hero-title-line{display:inline-block;opacity:1;transform:none}
 @keyframes dz-hero-title-arrive{
@@ -2400,7 +2402,7 @@ const STYLES = `
 }
 @media(prefers-reduced-motion:no-preference){
   .dz-home .dz-hero-title-line{
-    animation-name:dz-hero-title-arrive;
+    animation-name:none;
     animation-duration:var(--dz-hero-title-duration);
     animation-timing-function:cubic-bezier(0.25,0.1,0.25,1);
     animation-iteration-count:1;
