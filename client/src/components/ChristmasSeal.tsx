@@ -23,6 +23,8 @@ export default function ChristmasSeal({ hidden }: { hidden: boolean }) {
       const width = node.offsetWidth;
       const x = 12 + progress * Math.max(0, window.innerWidth - width - 24);
       node.style.transform = `translate3d(${x}px,0,0)`;
+      node.style.setProperty("--seal-x", `${x}px`);
+      node.style.setProperty("--seal-line-width", `${x + width / 2}px`);
       node.style.setProperty("--seal-facing", String(direction));
       node.style.setProperty("--seal-bob", `${-Math.abs(Math.sin(y / 65)) * 4}px`);
       node.style.setProperty("--seal-flipper", `${Math.sin(y / 65) * 12}deg`);
@@ -49,6 +51,7 @@ export default function ChristmasSeal({ hidden }: { hidden: boolean }) {
   return (
     <div ref={ref} className="dz-christmas-seal" data-hidden={hidden} aria-hidden="true">
       <style>{SEAL_STYLES}</style>
+      <span className="dz-seal-scroll-line" />
       <svg viewBox="0 0 200 128" focusable="false" className="dz-seal-art">
         <ellipse cx="109" cy="115" rx="71" ry="5" fill="#30382d" opacity=".13" />
         <g className="dz-seal-facing">
@@ -90,6 +93,7 @@ export default function ChristmasSeal({ hidden }: { hidden: boolean }) {
 const SEAL_STYLES = `
 .dz-christmas-seal{position:fixed;left:0;bottom:8px;width:154px;height:auto;z-index:45;pointer-events:none;user-select:none;opacity:0;visibility:hidden;contain:layout style;--seal-facing:1;--seal-bob:0px;--seal-flipper:0deg}
 .dz-christmas-seal[data-visible="true"]:not([data-hidden="true"]){opacity:1;visibility:visible}
+.dz-seal-scroll-line{position:absolute;left:calc(-1 * var(--seal-x, 0px));bottom:-8px;width:var(--seal-line-width, 0px);height:3px;background:#e8bc45;border-radius:0 3px 3px 0;pointer-events:none}
 .dz-seal-art{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px #fff8)}
 .dz-seal-facing{transform:scaleX(var(--seal-facing));transform-origin:100px 64px}
 .dz-seal-body{transform:translateY(var(--seal-bob))}
