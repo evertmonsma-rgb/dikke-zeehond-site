@@ -1917,6 +1917,7 @@ export default function Home() {
                 Instagram
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
+              <a href="/privacy.html">Privacy & cookies</a>
               <button type="button" onClick={() => setConsentBanner(true)}>
                 Privacyvoorkeuren
               </button>
@@ -1977,7 +1978,8 @@ export default function Home() {
             </p>
             <p>
               Voor Instagram, beoordelingen, de kaart en de webcam laden we
-              externe inhoud. Jij kiest of je die wilt toestaan.
+              externe inhoud. Jij kiest of je die wilt toestaan.{" "}
+              <a href="/privacy.html">Lees over privacy en cookies.</a>
             </p>
           </div>
           <div className="dz-consent-actions">

@@ -11,6 +11,25 @@ import { serveStatic } from "./static";
 const app = express();
 const httpServer = createServer(app);
 
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  // Deliberately leave widget script/frame/connect sources unrestricted:
+  // Guestplan, Constell and Elfsight manage their own changing dependencies.
+  const policy = ["base-uri 'self'", "object-src 'none'", "frame-ancestors 'self'"];
+  if (process.env.NODE_ENV === "production") {
+    policy.push("upgrade-insecure-requests");
+    // Do not impose HTTPS on unrelated subdomains or opt into preload.
+    res.setHeader("Strict-Transport-Security", "max-age=31536000");
+  }
+  res.setHeader("Content-Security-Policy", policy.join("; "));
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), accelerometer=(), gyroscope=(), magnetometer=()");
+  res.setHeader("Cross-Origin-Resource-Policy", "same-site");
+  next();
+});
+
 declare module "http" {
   interface IncomingMessage {
     rawBody: unknown;
