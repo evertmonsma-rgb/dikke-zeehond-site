@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 import InstagramWidget from "@/components/InstagramWidget";
+import ChristmasSeal from "@/components/ChristmasSeal";
 
 // Inhoud die bij een kaart- of seizoenswissel op één plek kan worden aangepast.
 const SITE = {
@@ -1136,6 +1137,9 @@ export default function Home() {
   return (
     <div id="top" className="dz-home">
       <style>{STYLES}</style>
+      {christmasVisible && (
+        <ChristmasSeal hidden={consentBanner || mobileMenu || panel !== null || galleryIndex !== null} />
+      )}
       <a className="dz-skip" href="#main">
         Naar de inhoud
       </a>
