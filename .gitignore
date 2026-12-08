@@ -16,3 +16,6 @@ pnpm-debug.log*
 
 # OS
 .DS_Store
+
+# Unencrypted private preview source and access details
+.private-preview/

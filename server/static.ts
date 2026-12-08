@@ -1,3 +1,4 @@
+import { servePrivatePreview } from "./private-preview";
 import express, { type Express } from "express";
 import fs from "fs";
 import path from "path";
@@ -12,6 +13,7 @@ export function serveStatic(app: Express) {
     );
   }
 
+  servePrivatePreview(app);
   app.use(express.static(distPath));
 
   app.get("*", (_req, res) => {
