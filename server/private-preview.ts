@@ -16,7 +16,8 @@ export function servePrivatePreview(app: Express) {
     let pathname: string;
     try { pathname = decodeURIComponent(req.path).toLowerCase(); }
     catch { return res.status(400).end(); }
-    if (pathname !== "/trouwen-feesten.html" && !pathname.startsWith("/trouwen-assets/")) return next();
+    if (!["/trouwen-feesten.html", "/groepen.html"].includes(pathname) &&
+        !pathname.startsWith("/trouwen-assets/") && !pathname.startsWith("/groepen-assets/")) return next();
     res.set({
       "Cache-Control": "private, no-store, max-age=0",
       "X-Robots-Tag": "noindex, nofollow, noarchive",

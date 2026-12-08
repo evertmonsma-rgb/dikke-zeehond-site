@@ -8,7 +8,8 @@ const { password } = JSON.parse(readFileSync(path.join(source, 'access.json'), '
 if (typeof password !== 'string' || !password.length || (password.length < 20 && !process.argv.includes('--allow-short-passphrase'))) throw new Error('Use a unique access code or multi-word passphrase of at least 20 characters.');
 const salt = randomBytes(16), iv = randomBytes(12);
 const files = {};
-const names = ['trouwen-feesten.html', ...readdirSync(path.join(source, 'trouwen-assets')).map(n => 'trouwen-assets/' + n)];
+const names = ['trouwen-feesten.html', 'groepen.html',
+  ...['trouwen-assets', 'groepen-assets'].flatMap(dir => readdirSync(path.join(source, dir)).map(n => dir + '/' + n))];
 for (const name of names) {
   const type = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.webp': 'image/webp' }[path.extname(name)];
   if (!type) throw new Error('Unexpected file type: ' + name);
