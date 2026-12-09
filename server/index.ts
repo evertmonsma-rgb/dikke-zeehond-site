@@ -7,6 +7,7 @@ import express, {
 import { createServer } from "http";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
+import { serveLegacyRedirects } from "./legacy-redirects";
 
 const app = express();
 const httpServer = createServer(app);
@@ -45,6 +46,8 @@ app.use(
 );
 
 app.use(express.urlencoded({ extended: false }));
+
+serveLegacyRedirects(app);
 
 function log(message: string, source = "express") {
   const formattedTime = new Date().toLocaleTimeString("en-US", {
