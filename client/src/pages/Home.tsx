@@ -1830,7 +1830,7 @@ export default function Home() {
                       </div>
                       <div>
                         <dt>Kerstvakantie</dt>
-                        <dd>10.00–20.00</dd>
+                        <dd>10.30–19.30</dd>
                       </div>
                       <div>
                         <dt>31 december</dt>
