@@ -26,6 +26,7 @@ import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 import InstagramWidget from "@/components/InstagramWidget";
 import ChristmasSeal from "@/components/ChristmasSeal";
 import ThemeToggle from "@/components/ThemeToggle";
+import BeachWeather from "@/components/BeachWeather";
 
 // Inhoud die bij een kaart- of seizoenswissel op één plek kan worden aangepast.
 const SITE = {
@@ -2058,6 +2059,7 @@ export default function Home() {
             </div>
           </div>
         )}
+        <BeachWeather />
         <a
           className="dz-text-link"
           href={SITE.webcam}

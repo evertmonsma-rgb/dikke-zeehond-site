@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import type { Server } from "http";
 import nodemailer from "nodemailer";
+import { registerBeachWeather } from "./beach-weather";
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -29,6 +30,7 @@ export async function registerRoutes(
   // Healthcheck
   // ----------------------------
   app.get("/api/ping", (_req, res) => res.json({ ok: true }));
+  registerBeachWeather(app);
 
   // ----------------------------
   // Instagram: check if an ID is valid (requires token)
