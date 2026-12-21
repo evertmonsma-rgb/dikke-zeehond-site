@@ -1,0 +1,206 @@
+/* Day mode keeps the original styles. Only the new control is shared. */
+.dz-theme-toggle {
+  display: none;
+  position: relative;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+html[data-dz-theme] .dz-theme-toggle { display: inline-flex; }
+html[data-dz-theme] .dz-theme-toggle:hover { background: #84754e18; }
+.dz-theme-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+.dz-theme-toggle .dz-theme-sun,
+html[data-dz-theme="dark"] .dz-theme-toggle .dz-theme-moon { display: none; }
+html[data-dz-theme="dark"] .dz-theme-toggle .dz-theme-sun { display: block; }
+
+/* Make room only for the extra switch, within the existing header. */
+html[data-dz-theme] .dz-works .topbar { gap: 12px; }
+html[data-dz-theme] .dz-works .backlink { margin-left: auto; }
+@media (min-width: 1041px) and (max-width: 1200px) {
+  html[data-dz-theme] .dz-home .dz-header-inner { gap: 12px; }
+  html[data-dz-theme] .dz-home .dz-desktop-nav { gap: 12px; }
+}
+@media (max-width: 620px) {
+  html[data-dz-theme] .dz-home .dz-header-inner { gap: 6px; }
+  html[data-dz-theme] .dz-home .dz-theme-toggle { width: 36px; flex-basis: 36px; }
+}
+@media (min-width: 361px) and (max-width: 390px) {
+  html[data-dz-theme] .dz-home .dz-header-inner { gap: 5px; }
+  html[data-dz-theme] .dz-home .dz-header-booking { padding-inline: 9px; }
+}
+@media (max-width: 360px) {
+  html[data-dz-theme] .dz-home .dz-header-inner { gap: 4px; }
+}
+@media (max-width: 760px) {
+  html[data-dz-theme] .dz404-header { gap: 12px; }
+  html[data-dz-theme] .dz404-nav { gap: 12px; }
+}
+@media (max-width: 510px) {
+  html[data-dz-theme] .dz404-place { display: none; }
+}
+@media print {
+  html[data-dz-theme] .dz-theme-toggle { display: none; }
+}
+
+/* Warm coastal palette. No filters on photography or the seal game. */
+html[data-dz-theme="dark"] {
+  --dz-night-bg: #192720;
+  --dz-night-surface: #29382f;
+  --dz-night-raised: #223128;
+  --dz-night-ink: #f3efe5;
+  --dz-night-muted: #c1c4b8;
+  --dz-night-gold: #c5b28a;
+  --dz-night-line: #536457;
+  --dz-night-hover: #dbc8a3;
+  --background: 150 22% 13%;
+  --foreground: 43 37% 93%;
+  color-scheme: dark;
+  background: var(--dz-night-bg);
+  color: var(--dz-night-ink);
+}
+html[data-dz-theme="dark"] body { background: var(--dz-night-bg); color: var(--dz-night-ink); }
+html[data-dz-theme="dark"] .dz-theme-toggle { color: var(--dz-night-gold); }
+html[data-dz-theme="dark"] .dz-theme-toggle:hover { background: #c5b28a20; }
+
+/* Homepage. Existing hero, footer and Christmas/careers blocks retain their imagery. */
+html[data-dz-theme="dark"] .dz-home {
+  --dz-cream: var(--dz-night-bg);
+  --dz-paper: var(--dz-night-surface);
+  --dz-ink: var(--dz-night-ink);
+  --dz-muted: var(--dz-night-muted);
+  --dz-olive: #29382f;
+  --dz-rust: var(--dz-night-gold);
+  --dz-line: var(--dz-night-line);
+}
+html[data-dz-theme="dark"] .dz-home .dz-header,
+html[data-dz-theme="dark"] .dz-home .dz-mobile-bar {
+  background: rgba(25,39,32,.98);
+  border-color: var(--dz-night-line);
+}
+html[data-dz-theme="dark"] .dz-header .dz-brand img { filter: brightness(0) invert(1); opacity: .9; }
+html[data-dz-theme="dark"] .dz-home :focus-visible { outline-color: var(--dz-night-gold); }
+html[data-dz-theme="dark"] .dz-home .dz-button:not(.dz-button-outline):not(.dz-button-dark):not(.dz-button-glass) {
+  background: var(--dz-night-gold);
+  color: var(--dz-night-bg) !important;
+  border-color: var(--dz-night-gold);
+}
+html[data-dz-theme="dark"] .dz-home .dz-button:not(.dz-button-outline):not(.dz-button-dark):not(.dz-button-glass):hover {
+  background: var(--dz-night-hover);
+  border-color: var(--dz-night-hover);
+}
+html[data-dz-theme="dark"] .dz-home .dz-button-dark { background: #3b5040; border-color: #83927d; }
+html[data-dz-theme="dark"] .dz-home .dz-button-dark:hover { background: #4a604f; }
+html[data-dz-theme="dark"] .dz-home .dz-button-outline:hover { background: var(--dz-night-surface); }
+html[data-dz-theme="dark"] .dz-home .dz-christmas,
+html[data-dz-theme="dark"] .dz-home .dz-careers-callout,
+html[data-dz-theme="dark"] .dz-home .dz-footer,
+html[data-dz-theme="dark"] .dz-home .dz-christmas-image>span,
+html[data-dz-theme="dark"] .dz-home .dz-pause h2,
+html[data-dz-theme="dark"] .dz-home .dz-careers-copy h2 { color: var(--dz-night-ink); }
+html[data-dz-theme="dark"] .dz-home .dz-groups,
+html[data-dz-theme="dark"] .dz-home .dz-visit,
+html[data-dz-theme="dark"] .dz-home .dz-gallery-item,
+html[data-dz-theme="dark"] .dz-home .dz-careers-photo,
+html[data-dz-theme="dark"] .dz-home .dz-lightbox-image { background: var(--dz-night-surface); }
+html[data-dz-theme="dark"] .dz-home .dz-desktop-nav .dz-nav-jobs,
+html[data-dz-theme="dark"] .dz-home .dz-mobile-nav>a.dz-mobile-jobs {
+  background: #3b4838; color: var(--dz-night-ink); border-color: #7d8069;
+}
+html[data-dz-theme="dark"] .dz-home .dz-desktop-nav .dz-nav-jobs:hover,
+html[data-dz-theme="dark"] .dz-home .dz-mobile-nav>a.dz-mobile-jobs:hover { background: #4a5844; border-color: var(--dz-night-gold); }
+html[data-dz-theme="dark"] .dz-home .dz-mobile-jobs small { color: var(--dz-night-muted); }
+html[data-dz-theme="dark"] .dz-home .dz-consent { border-color: var(--dz-night-line); background: var(--dz-night-raised); }
+html[data-dz-theme="dark"] .dz-home .dz-form input,
+html[data-dz-theme="dark"] .dz-home .dz-form textarea { background: var(--dz-night-raised); border-color: #7b8c7d; color: var(--dz-night-ink); }
+html[data-dz-theme="dark"] .dz-home .dz-form input::placeholder,
+html[data-dz-theme="dark"] .dz-home .dz-form textarea::placeholder { color: var(--dz-night-muted); }
+html[data-dz-theme="dark"] .dz-home .dz-form-status-success { background: #354c3b; color: #e2efd9; }
+html[data-dz-theme="dark"] .dz-home .dz-form-status-error { background: #573b32; color: #f7ded2; }
+
+/* 404: only the surrounding interface changes; the game art and logic stay intact. */
+html[data-dz-theme="dark"] .dz-404 {
+  --dz404-cream: var(--dz-night-bg);
+  --dz404-ink: var(--dz-night-ink);
+  --dz404-olive: var(--dz-night-ink);
+  --dz404-rust: var(--dz-night-gold);
+  --dz404-muted: var(--dz-night-muted);
+  --dz404-line: var(--dz-night-line);
+}
+html[data-dz-theme="dark"] .dz404-brand img { filter: brightness(1.55); }
+html[data-dz-theme="dark"] .dz-404 .dz404-copy h1 em,
+html[data-dz-theme="dark"] .dz-404 .dz404-number-waves,
+html[data-dz-theme="dark"] .dz-404 .dz404-aside svg { color: var(--dz-night-gold); }
+html[data-dz-theme="dark"] .dz-404 .dz404-aside,
+html[data-dz-theme="dark"] .dz-404 .dz404-round-label { color: var(--dz-night-muted); }
+html[data-dz-theme="dark"] .dz-404 .dz404-round-label { border-color: var(--dz-night-line); }
+html[data-dz-theme="dark"] .dz-404 .dz404-home-button,
+html[data-dz-theme="dark"] .dz-404 .dz404-skip { background: var(--dz-night-gold); color: var(--dz-night-bg) !important; }
+html[data-dz-theme="dark"] .dz-404 .dz404-home-button:hover { background: var(--dz-night-hover); }
+html[data-dz-theme="dark"] .dz-404 ::selection { color: var(--dz-night-bg); }
+html[data-dz-theme="dark"] .dz404-game-shell { background: var(--dz-night-surface); color: var(--dz-night-ink); border-color: var(--dz-night-line); }
+html[data-dz-theme="dark"] .dz404-game-clock { border-color: var(--dz-night-line); }
+html[data-dz-theme="dark"] .dz404-game-stat-label,
+html[data-dz-theme="dark"] .dz404-game-hud strong span,
+html[data-dz-theme="dark"] .dz404-game-pause,
+html[data-dz-theme="dark"] .dz404-game-waiting,
+html[data-dz-theme="dark"] .dz404-game-instructions { color: var(--dz-night-muted) !important; }
+html[data-dz-theme="dark"] .dz404-game-pause:hover { color: var(--dz-night-ink) !important; }
+html[data-dz-theme="dark"] .dz404-game-dive { background: #3b5040; border-color: #83927d; }
+html[data-dz-theme="dark"] .dz404-game-dive:hover { background: #4a604f; }
+html[data-dz-theme="dark"] .dz404-game-dive[aria-disabled=true],
+html[data-dz-theme="dark"] .dz404-game-instructions kbd { background: var(--dz-night-raised); color: var(--dz-night-muted); border-color: var(--dz-night-line); }
+
+/* Standalone application form; shared preference travels between pages. */
+html[data-dz-theme="dark"] .dz-works {
+  --cream: var(--dz-night-bg);
+  --paper: var(--dz-night-surface);
+  --white: var(--dz-night-raised);
+  --ink: var(--dz-night-ink);
+  --muted: var(--dz-night-muted);
+  --olive: var(--dz-night-gold);
+  --rust: var(--dz-night-gold);
+  --line: var(--dz-night-line);
+  --focus: var(--dz-night-gold);
+}
+html[data-dz-theme="dark"] .dz-works .brand img { filter: brightness(1.55); }
+html[data-dz-theme="dark"] .dz-works .tile:has(input:checked) { background: #3b4838; }
+html[data-dz-theme="dark"] .dz-works .tile:has(input:checked) i::after,
+html[data-dz-theme="dark"] .dz-works .pills input:checked+span,
+html[data-dz-theme="dark"] .dz-works .primary { color: var(--dz-night-bg); }
+html[data-dz-theme="dark"] .dz-works .primary:hover { background: var(--dz-night-hover); }
+html[data-dz-theme="dark"] .dz-works .field input,
+html[data-dz-theme="dark"] .dz-works .field select,
+html[data-dz-theme="dark"] .dz-works .field textarea { border-color: #7b8c7d; }
+html[data-dz-theme="dark"] .dz-works .field input[aria-invalid=true],
+html[data-dz-theme="dark"] .dz-works .field select[aria-invalid=true] { border-color: #e2a38e; }
+html[data-dz-theme="dark"] .dz-works .review dl>div { border-color: var(--dz-night-line); }
+html[data-dz-theme="dark"] .dz-works .notice { background: #573b32; color: #f7ded2; }
+html[data-dz-theme="dark"] .dz-works .demo-banner,
+html[data-dz-theme="dark"] .dz-works .success-mark { background: #354c3b; border-color: #83927d; }
+html[data-dz-theme="dark"] .dz-works .skip { background: var(--dz-night-gold); color: var(--dz-night-bg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-dz-theme] .dz-home,
+  html[data-dz-theme] .dz-404,
+  html[data-dz-theme] .dz-home .dz-header,
+  html[data-dz-theme] .dz-home .dz-mobile-bar,
+  html[data-dz-theme] .dz-works,
+  html[data-dz-theme] .dz-works .application { transition: background-color .22s ease, color .22s ease, border-color .22s ease; }
+}

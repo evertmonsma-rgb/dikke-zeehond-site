@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type SeaPhase = "ready" | "playing" | "paused" | "ended";
 type SeaDive = "rest" | "down" | "up";
@@ -503,6 +504,7 @@ export default function NotFound() {
         <nav className="dz404-nav" aria-label="Snel naar">
           <a href={DZ404_LINKS.menu}>Menukaart</a>
           <a href={DZ404_LINKS.webcam} className="dz404-webcam-link"><span className="dz404-live-dot" aria-hidden="true" />Strandwebcam</a>
+          <ThemeToggle />
         </nav>
       </header>
 

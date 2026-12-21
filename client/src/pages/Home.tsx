@@ -25,6 +25,7 @@ import {
 import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 import InstagramWidget from "@/components/InstagramWidget";
 import ChristmasSeal from "@/components/ChristmasSeal";
+import ThemeToggle from "@/components/ThemeToggle";
 
 // Inhoud die bij een kaart- of seizoenswissel op één plek kan worden aangepast.
 const SITE = {
@@ -1182,6 +1183,7 @@ export default function Home() {
           <BookingLink className="dz-button dz-header-booking">
             Reserveer
           </BookingLink>
+          <ThemeToggle />
           <button
             ref={menuButton}
             type="button"
